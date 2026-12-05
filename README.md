@@ -1,7 +1,7 @@
 # CS4 Challenge --- Winter Sprint 2026
 > From Silicon to Intelligence
 
-** 4 December 2026 - 3 January 2027 | 30 Days | 3 Learning Tracks | 90 Hours **
+**4 December 2026 - 3 January 2027 | 30 Days | 3 Learning Tracks | 90 Hours**
 
 ## 1. Motivation
 It is the time to pick up my CS4 Challenge again. And now is the best time - no deadline pressure from work and no family chores in my life.
