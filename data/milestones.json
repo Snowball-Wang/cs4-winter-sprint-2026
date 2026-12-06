@@ -1,0 +1,122 @@
+[
+  {
+    "title": "CS336 Assignment 1: Basics",
+    "detail": "Implement all of the components necessary to train a standard Transformer language model.",
+    "done": false,
+    "track": "CS336"
+  },
+  {
+    "title": "CS336 Assignment 2: Systems",
+    "detail": "Build a memory-efficient, distributed version of Assignment 1 model training code.",
+    "done": false,
+    "track": "CS336"
+  },
+  {
+    "title": "CS336 Assigment 3: Scaling",
+    "detail": "Understand the function of each component of the Transformer.",
+    "done": false,
+    "track": "CS336"
+  },
+  {
+    "title": "CS336 Assignment 4: Data",
+    "detail": "Perform filtering and deduplication to improve model performance.",
+    "done": false,
+    "track": "CS336"
+  },
+  {
+    "title": "CS336 Assignment 5: Alignment and Reasoning RL",
+    "detail": "Apply supervised finetuning and reinforcement learning to train LMs to reason when solving math problems.",
+    "done": false,
+    "track": "CS336"
+  },
+  {
+    "title": "DDCA Lab 1: Drawing a Basic Circuit",
+    "detail": "Design and verify a basic digital circuit to practise translating a logical specification into hardware.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 2: Mapping Your Circuit to FPGA",
+    "detail": "Map the circuit onto an FPGA board and confirm that the synthesized design behaves as expected on hardware.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 3: Verilog for Combinational Circuits",
+    "detail": "Describe combinational logic in Verilog, synthesize it, and connect the design to FPGA inputs and outputs.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 4: Finite State Machines",
+    "detail": "Design a finite state machine and implement its state transitions and outputs in hardware.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 5: Implementing an ALU",
+    "detail": "Build the arithmetic and logic unit that performs the operations required by the processor datapath.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 6: Testing the ALU",
+    "detail": "Create test vectors and simulations to verify ALU correctness across its supported operations and inputs.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 7: Writing Assembly Code",
+    "detail": "Write and run assembly programs to understand how software instructions exercise the processor and ALU.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 8: Full System Integration",
+    "detail": "Integrate the processor components into a complete system in two parts, then verify the assembled design end to end.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "DDCA Lab 9: The Performance of MIPS",
+    "detail": "Measure and analyse the performance of the MIPS processor to connect implementation choices with execution speed.",
+    "done": false,
+    "track": "DDCA"
+  },
+  {
+    "title": "mini-ccl Milestone 1: Bring Up a Real RDMA Testbed",
+    "detail": "Prepare two or more machines with compatible RDMA NICs, drivers, firmware, rdma-core, and libibverbs; verify the devices with ibv_devinfo and establish basic link connectivity.",
+    "done": false,
+    "track": "mini-ccl"
+  },
+  {
+    "title": "mini-ccl Milestone 2: Connect Queue Pairs on Hardware",
+    "detail": "Replace or extend the development bootstrap path so ranks exchange real NIC, port, GID, QP number, and PSN information and transition RC queue pairs to RTS.",
+    "done": false,
+    "track": "mini-ccl"
+  },
+  {
+    "title": "mini-ccl Milestone 3: Validate Registered Memory Transfers",
+    "detail": "Exercise memory registration, local and remote keys, buffer-pool reuse, and zero-copy user buffers with RDMA SEND/WRITE/READ operations on the physical NIC.",
+    "done": false,
+    "track": "mini-ccl"
+  },
+  {
+    "title": "mini-ccl Milestone 4: Run Ring Collectives on the NIC",
+    "detail": "Run and validate ring AllReduce and the other supported collectives across multiple real-NIC ranks, checking numerical correctness, synchronization, and failure reporting.",
+    "done": false,
+    "track": "mini-ccl"
+  },
+  {
+    "title": "mini-ccl Milestone 5: Benchmark Hardware RDMA Paths",
+    "detail": "Measure latency and bandwidth across message sizes and compare buffer-pool versus zero-copy transfers and busy polling versus event-driven completion handling.",
+    "done": false,
+    "track": "mini-ccl"
+  },
+  {
+    "title": "mini-ccl Milestone 6: Harden the Real-NIC Transport",
+    "detail": "Handle CQ errors, retries, timeouts, disconnected peers, resource cleanup, multi-port or GID selection, and repeatable multi-node startup and shutdown.",
+    "done": false,
+    "track": "mini-ccl"
+  }
+]

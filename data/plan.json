@@ -1,0 +1,31 @@
+{
+  "start_date": "2026-12-04",
+  "end_date": "2027-01-03",
+  "total_hours": 90,
+  "tracks": [
+    {
+      "id": "cs336",
+      "name": "CS336 · LLM from scratch",
+      "hours": 36,
+      "short": "Training & inference"
+    },
+    {
+      "id": "mini-ccl",
+      "name": "mini-ccl · RDMA",
+      "hours": 30,
+      "short": "Collective communication"
+    },
+    {
+      "id": "ddca",
+      "name": "ETH DDCA",
+      "hours": 24,
+      "short": "Processor & memory systems"
+    },
+    {
+      "id": "personal",
+      "name": "Guqin & English",
+      "planned": false,
+      "short": "Unstructured practice"
+    }
+  ]
+}
