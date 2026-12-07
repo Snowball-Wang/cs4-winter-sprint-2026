@@ -32,8 +32,11 @@
     .brand small { display: block; color: var(--dim); font-size: 10px; margin-top: 1px; letter-spacing: .12em; }
     nav { display: grid; gap: 7px; }
     nav button { border: 0; cursor: pointer; text-align: left; color: var(--muted); background: transparent; border-radius: 10px; padding: 11px 12px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    nav a { text-decoration: none; text-align: left; color: var(--muted); background: transparent; border-radius: 10px; padding: 11px 12px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
     nav button:hover, nav button.active { color: var(--ink); background: var(--panel-2); }
+    nav a:hover, nav a.active { color: var(--ink); background: var(--panel-2); }
     nav button.active { box-shadow: inset 2px 0 var(--cyan); }
+    nav a.active { box-shadow: inset 2px 0 var(--cyan); }
     .nav-icon { width: 18px; text-align: center; color: var(--dim); font-size: 17px; }
     nav button.active .nav-icon { color: var(--cyan); }
     .aside-foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 20px; color: var(--dim); font-size: 12px; }
@@ -109,7 +112,7 @@
       <nav aria-label="Primary navigation">
         <button class="active" data-view="overview"><span class="nav-icon">◈</span>Overview</button>
         <button data-view="tracks"><span class="nav-icon">⌁</span>Learning tracks</button>
-        <button data-view="milestones"><span class="nav-icon">◎</span>Milestones</button>
+        <a data-view="milestones" href="milestones.html"><span class="nav-icon">◎</span>Milestones</a>
         <button data-view="activity"><span class="nav-icon">≡</span>Daily log</button>
       </nav>
     </aside>

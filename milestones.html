@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1117" />
+  <title>Milestones · CS4 Challenge</title>
+  <style>
+    :root { --ink:#f4f1e9; --muted:#8d9aa3; --dim:#64717a; --bg:#0b1117; --panel:#111a21; --panel-2:#16232b; --line:rgba(190,212,220,.13); --cyan:#64d2c8; --amber:#f1b86c; --violet:#ae9cf4; --radius:18px; }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body { margin: 0; color: var(--ink); background: radial-gradient(circle at 70% -10%, #1c3338 0, transparent 34rem), var(--bg); font: 16px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    button { font: inherit; }
+    .shell { min-height: 100vh; display: grid; grid-template-columns: 238px minmax(0, 1fr); }
+    aside { border-right: 1px solid var(--line); padding: 29px 20px; display: flex; flex-direction: column; gap: 42px; background: rgba(7,12,16,.38); }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--cyan); color: var(--cyan); border-radius: 8px; font-size: 13px; font-weight: 800; letter-spacing: -.08em; }
+    .brand strong { font-size: 13px; letter-spacing: .12em; }
+    .brand small { display: block; color: var(--dim); font-size: 10px; margin-top: 1px; letter-spacing: .12em; }
+    nav { display: grid; gap: 7px; }
+    nav a { text-decoration: none; text-align: left; color: var(--muted); background: transparent; border-radius: 10px; padding: 11px 12px; display: flex; align-items: center; gap: 12px; font-size: 14px; }
+    nav a:hover, nav a.active { color: var(--ink); background: var(--panel-2); }
+    nav a.active { box-shadow: inset 2px 0 var(--cyan); }
+    .nav-icon { width: 18px; text-align: center; color: var(--dim); font-size: 17px; }
+    nav a.active .nav-icon { color: var(--cyan); }
+    main { width: min(1100px,100%); padding: 30px clamp(22px,4vw,62px) 56px; margin: 0 auto; }
+    .topbar { display:flex; justify-content:space-between; gap:20px; align-items:flex-start; margin-bottom:34px; }
+    .eyebrow { color:var(--cyan); font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { font:500 clamp(34px,5vw,54px)/1.04 Georgia,serif; letter-spacing:-.045em; margin:9px 0 11px; }
+    .intro { max-width:620px; color:var(--muted); margin:0; }
+    .summary { color:var(--muted); border:1px solid var(--line); background:rgba(16,27,33,.72); padding:13px 16px; border-radius:10px; text-align:right; white-space:nowrap; font-size:12px; }
+    .summary strong { display:block; color:var(--ink); font-size:20px; font-weight:500; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+    .filters { display:flex; flex-wrap:wrap; gap:7px; }
+    .filter { border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--muted); padding:7px 12px; cursor:pointer; font-size:12px; }
+    .filter:hover, .filter.active { color:var(--bg); background:var(--cyan); border-color:var(--cyan); }
+    .legend { color:var(--dim); font-size:12px; }
+    .milestones { display:grid; gap:10px; }
+    .milestone { display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:15px; align-items:start; padding:18px 20px; background:rgba(17,26,33,.84); border:1px solid var(--line); border-radius:14px; }
+    .milestone.done { border-color:rgba(100,210,200,.32); }
+    .check { width:22px; height:22px; display:grid; place-items:center; border:1px solid var(--dim); border-radius:50%; color:var(--bg); font-size:13px; margin-top:1px; }
+    .done .check { background:var(--cyan); border-color:var(--cyan); }
+    .title { display:block; font-size:15px; font-weight:600; }
+    .done .title { color:var(--muted); text-decoration:line-through; }
+    .detail { display:block; color:var(--muted); font-size:13px; margin-top:5px; max-width:700px; }
+    .track { color:var(--cyan); font-size:11px; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; padding-top:3px; }
+    .empty { color:var(--dim); padding:30px 0; }
+    @media (max-width:700px) { .shell{grid-template-columns:1fr} aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 22px;flex-direction:row;align-items:center;gap:12px} nav{display:flex;overflow-x:auto} nav a{white-space:nowrap} .brand strong,.brand small{display:none} .topbar{display:block} .summary{display:inline-block;margin-top:20px;text-align:left} .toolbar{display:block} .legend{margin-top:12px} .milestone{grid-template-columns:26px minmax(0,1fr)} .track{grid-column:2} }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <a class="brand" href="index.html#top" aria-label="CS4 Challenge home"><span class="brand-mark">CS<span>4</span></span><span><strong>CS4 CHALLENGE</strong><small>WINTER SPRINT · 2026</small></span></a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html"><span class="nav-icon">◈</span>Overview</a>
+        <a href="index.html#tracks"><span class="nav-icon">⌁</span>Learning tracks</a>
+        <a class="active" href="milestones.html"><span class="nav-icon">◎</span>Milestones</a>
+        <a href="index.html#activity"><span class="nav-icon">≡</span>Daily log</a>
+      </nav>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><div class="eyebrow">Engineering checkpoints</div><h1>Milestones</h1><p class="intro">A record of the concrete things I want to be able to build, explain, and debug by the end of the sprint.</p></div>
+        <div class="summary"><strong id="summary-count">0 / 0</strong>completed milestones</div>
+      </header>
+      <div class="toolbar"><div class="filters" id="filters"></div><div class="legend">Click a milestone in the JSON file to mark it complete.</div></div>
+      <section class="milestones" id="milestones" aria-live="polite"></section>
+    </main>
+  </div>
+  <script>
+    let allMilestones = [];
+    const trackNames = { CS336: 'CS336', DDCA: 'DDCA', 'mini-ccl': 'mini-ccl', meta: 'Challenge' };
+    const filters = ['All', 'CS336', 'DDCA', 'mini-ccl', 'Completed'];
+    const render = filter => {
+      const visible = allMilestones.filter(m => filter === 'All' || (filter === 'Completed' ? (m.done || m.completed || m.status === 'done') : m.track === filter));
+      const completed = allMilestones.filter(m => m.done || m.completed || m.status === 'done').length;
+      document.querySelector('#summary-count').textContent = `${completed} / ${allMilestones.length}`;
+      document.querySelector('#milestones').innerHTML = visible.length ? visible.map(m => { const done = m.done || m.completed || m.status === 'done'; return `<article class="milestone ${done ? 'done' : ''}"><span class="check">${done ? '✓' : ''}</span><div><span class="title">${m.title || m.name || ''}</span><span class="detail">${m.detail || ''}</span></div><span class="track">${trackNames[m.track] || m.track || ''}</span></article>`; }).join('') : '<p class="empty">No milestones in this view.</p>';
+      document.querySelectorAll('.filter').forEach(button => button.classList.toggle('active', button.dataset.filter === filter));
+    };
+    document.querySelector('#filters').innerHTML = filters.map(filter => `<button class="filter ${filter === 'All' ? 'active' : ''}" data-filter="${filter}">${filter}</button>`).join('');
+    document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => render(button.dataset.filter)));
+    fetch('data/milestones.json').then(response => response.ok ? response.json() : []).then(data => { allMilestones = Array.isArray(data) ? data : []; render('All'); }).catch(() => { allMilestones = []; render('All'); });
+  </script>
+</body>
+</html>
