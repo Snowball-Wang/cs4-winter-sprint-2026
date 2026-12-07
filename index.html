@@ -56,7 +56,7 @@
     .metric strong { font-size: 28px; font-weight: 500; letter-spacing: -.04em; }
     .metric strong span { color: var(--dim); font-size: 15px; letter-spacing: 0; }
     .metric em { color: var(--cyan); font-size: 12px; font-style: normal; margin-left: 6px; }
-    .layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .9fr); gap: 22px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .stack { display: grid; gap: 22px; min-width: 0; }
     .card { background: rgba(17, 26, 33, .84); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 23px; }
@@ -84,6 +84,12 @@
     .day.current { background: var(--amber); box-shadow: 0 0 0 2px rgba(241, 184, 108, .22); }
     .day:hover::after { content: attr(data-day); position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: #27343a; padding: 3px 6px; border-radius: 4px; color: var(--ink); font-size: 10px; z-index: 2; white-space: nowrap; }
     .timeline-labels { display: flex; justify-content: space-between; color: var(--dim); font-size: 11px; margin-top: 9px; }
+    .timeline-legend { display: flex; flex-wrap: wrap; gap: 14px 22px; color: var(--muted); font-size: 12px; margin-top: 18px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-swatch { width: 9px; height: 9px; display: inline-block; border-radius: 3px; }
+    .legend-swatch.cyan { background: var(--cyan); }
+    .legend-swatch.amber { background: var(--amber); }
+    .legend-swatch.gray { background: #233039; }
     .milestones { display: grid; gap: 3px; }
     .milestone { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
     .milestone:last-child { border-bottom: 0; }
@@ -111,9 +117,8 @@
       <a class="brand" href="#top" aria-label="CS4 Challenge home"><span class="brand-mark">CS<span>4</span></span><span><strong>CS4 CHALLENGE</strong><small>WINTER SPRINT · 2026</small></span></a>
       <nav aria-label="Primary navigation">
         <button class="active" data-view="overview"><span class="nav-icon">◈</span>Overview</button>
-        <button data-view="tracks"><span class="nav-icon">⌁</span>Learning tracks</button>
         <a data-view="milestones" href="milestones.html"><span class="nav-icon">◎</span>Milestones</a>
-        <button data-view="activity"><span class="nav-icon">≡</span>Daily log</button>
+        <a href="daily-log.html"><span class="nav-icon">≡</span>Daily log</a>
       </nav>
     </aside>
     <main id="top">
@@ -124,7 +129,7 @@
       <section class="metrics" aria-label="Challenge summary">
         <div class="metric"><label>Active days</label><strong id="active-days">2 <span>/ 30</span></strong><em>on track</em></div>
         <div class="metric"><label>Hours invested</label><strong id="total-hours">06<span>h</span></strong><em>+3h today</em></div>
-        <div class="metric"><label>Milestones</label><strong id="milestone-count">1 <span>/ 9</span></strong><em>11%</em></div>
+        <div class="metric"><label>Milestones</label><strong id="milestone-count">0 <span>/ 0</span></strong><em id="milestone-percent">0%</em></div>
         <div class="metric"><label>Current layer</label><strong style="font-size:21px">Foundations</strong><em>↓ digital logic</em></div>
       </section>
       <div class="layout">
@@ -137,11 +142,7 @@
               <div class="track"><div class="track-top"><div class="track-name"><i class="track-dot"></i>ETH DDCA</div><div class="track-hours">02h <span>/ 24h</span></div></div><div class="bar"><i style="width: 8%"></i></div><div class="track-foot"><span>Processor & memory systems</span><span>8%</span></div></div>
             </div>
           </section>
-          <section class="card"><div class="card-head"><h2>Challenge timeline</h2><small>December 2026</small></div><div class="timeline" id="timeline"></div><div class="timeline-labels"><span>04 Dec</span><span>15 Dec</span><span>03 Jan</span></div></section>
-        </div>
-        <div class="stack">
-          <section class="card" id="milestones"><div class="card-head"><h2>Milestones</h2><span class="linkish">View all</span></div><div class="milestones" id="milestones-list"></div></section>
-          <section class="card" id="activity"><div class="card-head"><h2>Recent activity</h2><span class="linkish">Daily log</span></div><div class="activity" id="activity-list"></div></section>
+          <section class="card"><div class="card-head"><h2>Challenge timeline</h2><small>December 2026</small></div><div class="timeline" id="timeline"></div><div class="timeline-labels"><span>04 Dec</span><span>15 Dec</span><span>03 Jan</span></div><div class="timeline-legend"><span class="legend-item"><i class="legend-swatch cyan"></i>Cyan — completed/active days</span><span class="legend-item"><i class="legend-swatch amber"></i>Amber — current day</span><span class="legend-item"><i class="legend-swatch gray"></i>Dark gray — future and inactive days</span></div></section>
         </div>
       </div>
     </main>
@@ -188,16 +189,27 @@
       document.querySelector('#total-hours').innerHTML = `${String(total).padStart(2, '0')}<span>h</span>`;
       const done = data.milestones.filter(m => m.done || m.completed || m.status === 'done').length;
       document.querySelector('#milestone-count').innerHTML = `${done} <span>/ ${data.milestones.length}</span>`;
+      document.querySelector('#milestone-percent').textContent = `${data.milestones.length ? Math.round(done / data.milestones.length * 100) : 0}%`;
       document.querySelector('#tracks-list').innerHTML = (plan.tracks || fallback.plan.tracks).map(t => {
         const h = Number(hours[t.id] || 0), planned = Number.isFinite(Number(t.hours)) && Number(t.hours) > 0;
         const pct = planned ? Math.min(100, Math.round(h / Number(t.hours) * 100)) : null;
         return `<div class="track"><div class="track-top"><div class="track-name"><i class="track-dot"></i>${t.name}</div><div class="track-hours">${String(h).padStart(2, '0')}h <span>${planned ? `/ ${t.hours}h` : '· unplanned'}</span></div></div><div class="bar ${planned ? '' : 'unplanned'}"><i style="width:${planned ? pct : 100}%"></i></div><div class="track-foot"><span>${t.short || ''}</span><span>${planned ? `${pct}%` : 'effort logged'}</span></div></div>`;
       }).join('');
-      document.querySelector('#milestones-list').innerHTML = data.milestones.map(m => { const isDone = m.done || m.completed || m.status === 'done'; return `<div class="milestone ${isDone ? 'done' : ''}"><span class="check">${isDone ? '✓' : ''}</span><span class="milestone-info"><span class="milestone-name">${m.title || m.name}</span><small class="milestone-detail">${m.detail || ''}</small></span><small>${m.track || ''}</small></div>`; }).join('');
-      const formatTrack = track => ({ cs336: 'CS336', 'mini-ccl': 'mini-ccl', ddca: 'DDCA', meta: 'Challenge' }[track] || track || '');
-      document.querySelector('#activity-list').innerHTML = activities.length ? activities.slice(-4).reverse().map(a => `<div class="activity-row"><span class="activity-date">${a.date || ''}</span><span class="activity-title">${a.detail || ''}<small>${formatTrack(a.track)}</small></span><span class="activity-hours">${a.hours || 0}h</span></div>`).join('') : '<p class="empty">No activity logged yet.</p>';
       const timeline = document.querySelector('#timeline');
-      timeline.innerHTML = Array.from({length: 30}, (_, i) => `<span class="day ${i < activeDays ? 'done' : ''} ${i === activeDays ? 'current' : ''}" data-day="Day ${i + 1}"></span>`).join('');
+      const dayMs = 24 * 60 * 60 * 1000;
+      const toDate = value => { const date = new Date(`${value}T00:00:00`); return Number.isNaN(date.getTime()) ? null : date; };
+      const startDate = toDate(plan.start_date);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const dateIndex = value => { if (!startDate) return -1; const date = toDate(value); return date ? Math.round((date - startDate) / dayMs) : -1; };
+      const currentIndex = startDate ? Math.round((today - startDate) / dayMs) : -1;
+      const activeIndices = new Set(activities.map(activity => dateIndex(activity.date)).filter(index => index >= 0 && index < 30));
+      const formatDate = index => { const date = new Date(startDate.getTime() + index * dayMs); return date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }); };
+      timeline.innerHTML = Array.from({length: 30}, (_, i) => {
+        const isCurrent = i === currentIndex;
+        const isActive = activeIndices.has(i);
+        return `<span class="day ${isCurrent ? 'current' : isActive ? 'done' : ''}" data-day="${formatDate(i)}"></span>`;
+      }).join('');
     }
     document.querySelectorAll('nav button').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('nav button').forEach(b => b.classList.remove('active')); button.classList.add('active'); document.getElementById(button.dataset.view)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
     loadData().then(render);
